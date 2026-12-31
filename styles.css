@@ -311,7 +311,7 @@ h1 span { display: block; }
 
 footer { display: grid; gap: 22px; padding: 0 var(--gutter) 36px; color: var(--porcelain); }
 .sign {
-  font: 400 calc((100vw - 2 * var(--gutter)) / 12.6)/1.1 var(--display);
+  font: 400 calc((100vw - 2 * var(--gutter)) / 10.55)/1.1 var(--display);
   font-variation-settings: "YEAR" 2034;
   text-transform: uppercase;
   color: var(--rose);
