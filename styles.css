@@ -1,0 +1,311 @@
+/* Colours come from Victoria's own photos:
+   candle wax, headscarf, rose shirt, porcelain cup, jade beads. */
+:root {
+  --wax: #2b1131;
+  --scarf: #5b2a6f;
+  --rose: #dc9085;
+  --porcelain: #f7e6df;
+  --jade: #a5d9c6;
+  --ink: #230e28;
+
+  --display: "Climate Crisis", "Arial Black", Impact, sans-serif;
+  --text: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+  --gutter: max(clamp(18px, 4.5vw, 72px), (100vw - 1440px) / 2);
+  --band: clamp(56px, 8vw, 120px);
+
+  /* Dots and dashes, like the purple headscarf */
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='%23f7e6df'%3E%3Ccircle cx='12' cy='12' r='4.5'/%3E%3Ccircle cx='44' cy='12' r='4.5'/%3E%3Crect x='20' y='29.5' width='16' height='5' rx='2.5'/%3E%3Crect x='52' y='29.5' width='16' height='5' rx='2.5'/%3E%3Crect x='-12' y='29.5' width='16' height='5' rx='2.5'/%3E%3Ccircle cx='12' cy='52' r='4.5'/%3E%3Ccircle cx='44' cy='52' r='4.5'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--wax);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 var(--text);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+h1, h2, h3, p, ul, ol, blockquote, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+
+h2 {
+  font-weight: 700;
+  font-size: clamp(2.1rem, 5.4vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+section { padding: var(--band) var(--gutter); }
+
+.lead { display: grid; gap: 14px; align-content: start; }
+.lead p { max-width: 34ch; }
+
+.skip {
+  position: absolute; z-index: 10; top: 0; left: var(--gutter);
+  padding: 12px 18px; background: var(--jade); color: var(--ink);
+  transform: translateY(-110%);
+}
+.skip:focus { transform: none; }
+
+.btn {
+  display: inline-block;
+  padding: 15px 24px;
+  border-radius: 10px;
+  background: var(--jade);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.btn:hover { background: var(--porcelain); }
+.btn:focus-visible { outline-color: var(--porcelain); }
+
+/* Header */
+
+.top {
+  position: absolute; z-index: 5; inset: 0 0 auto;
+  display: flex; align-items: center; gap: clamp(16px, 2.6vw, 36px);
+  padding: 10px var(--gutter);
+  color: var(--porcelain);
+}
+.top a { padding: 10px 0; text-decoration: none; }
+.top a:hover { text-decoration: underline; }
+.top .mark { margin-right: auto; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; }
+.top nav { display: none; gap: clamp(16px, 2.6vw, 36px); }
+.top .top-book { font-weight: 700; }
+
+/* Hero */
+
+.hero {
+  position: relative; isolation: isolate;
+  display: grid; grid-template-rows: auto 1fr;
+  min-height: min(100svh, 900px);
+  padding: 64px var(--gutter) 28px;
+  color: var(--porcelain);
+}
+.hero-photo { position: absolute; z-index: -1; inset: 0; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.hero-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(to top, var(--wax) 6%, rgb(43 17 49 / 0.86) 24%, transparent 48%),
+    linear-gradient(to bottom, rgb(43 17 49 / 0.78), transparent 34%);
+}
+
+/* Candlelight. The offsets are where the flame sits in the photo. */
+.hero-photo::before {
+  content: ""; position: absolute; z-index: 1;
+  left: 27.8%; top: 54vw; width: 46%; aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, rgb(255 190 110 / 0.42), rgb(255 170 90 / 0.14) 48%, transparent);
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo::before { animation: flicker 4.6s ease-in-out infinite; }
+}
+@keyframes flicker {
+  0%, 100% { opacity: 0.55; }
+  14% { opacity: 0.85; }
+  22% { opacity: 0.62; }
+  41% { opacity: 0.95; }
+  55% { opacity: 0.7; }
+  63% { opacity: 0.9; }
+  82% { opacity: 0.6; }
+}
+
+/* The YEAR axis melts the letters. script.js raises it as the page opens and scrolls. */
+h1 {
+  /* "WORKER" is 6.5em wide, so this fills the line without spilling over */
+  font: 400 calc((100vw - 2 * var(--gutter)) / 6.6)/0.94 var(--display);
+  font-variation-settings: "YEAR" var(--year, 2012);
+  text-transform: uppercase;
+}
+h1 span { display: block; }
+
+.intro { align-self: end; display: grid; gap: 20px; max-width: 34rem; }
+.intro p { font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.4; text-wrap: pretty; }
+.intro .act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-size: 1.0625rem; }
+
+/* Rows used by the special and the workings */
+
+.menu a {
+  display: flex; align-items: center; gap: 18px;
+  padding: 16px 0;
+  border-top: 2px solid rgb(35 14 40 / 0.22);
+  text-decoration: none;
+}
+.menu li:last-child a { border-bottom: 2px solid rgb(35 14 40 / 0.22); }
+.menu span { flex: 1; text-wrap: balance; }
+.menu a::after { content: "→"; font-size: 1.4rem; transition: transform 0.15s; }
+.menu a:hover::after { transform: translateX(5px); }
+.menu a:hover span { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
+
+/* Special */
+
+.special { display: grid; gap: 32px; background: var(--jade); }
+.special b {
+  flex: 0 0 clamp(104px, 12vw, 170px);
+  font: 400 clamp(1.55rem, 2.9vw, 2.5rem)/1 var(--display);
+  font-variation-settings: "YEAR" 2024; /* opens up the numerals, so prices read clearly */
+}
+
+/* Readings */
+
+.readings { display: grid; gap: clamp(28px, 4vw, 56px); background: var(--porcelain); }
+.prices { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 28px); }
+.prices a {
+  container-type: inline-size;
+  display: grid; gap: 10px;
+  height: 100%;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 18px;
+  background: var(--scarf);
+  color: var(--porcelain);
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.prices a:hover { background: var(--wax); }
+.prices a:focus-visible { outline-color: var(--ink); } /* the ring sits outside the card, on the pale background */
+.prices b { font: 400 min(30cqi, 10rem)/1 var(--display); font-variation-settings: "YEAR" 2024; }
+.prices span { font-weight: 700; font-size: clamp(1.05rem, 1.9vw, 1.5rem); }
+
+.how { display: grid; gap: 20px; }
+.how h3 { font-size: 1.35rem; line-height: 1.2; }
+.how ol { counter-reset: step; display: grid; gap: 14px; }
+.how li { counter-increment: step; display: flex; gap: 14px; font-size: 1.15rem; line-height: 1.35; }
+.how li::before { content: counter(step); font-weight: 700; color: var(--scarf); }
+
+/* Workings */
+
+.workings { position: relative; display: grid; gap: 32px; padding-top: calc(var(--band) + 64px); background: var(--scarf); color: var(--porcelain); }
+.workings::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 64px;
+  background: var(--pattern) center / 64px 64px;
+}
+.workings .menu a, .workings .menu li:last-child a { border-color: rgb(247 230 223 / 0.28); }
+.workings .menu span { font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.9rem); line-height: 1.1; letter-spacing: -0.02em; }
+
+/* Portrait and review */
+
+.voice { display: grid; padding: 0; background: var(--rose); }
+.voice > img { width: 100%; height: 100%; object-fit: cover; }
+.voice > div { display: grid; gap: 18px; align-content: center; padding: clamp(36px, 6vw, 96px) var(--gutter); }
+.voice blockquote p { font-weight: 700; font-size: clamp(2.2rem, 5.2vw, 4.4rem); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+.voice .who { margin-top: clamp(12px, 3vw, 40px); }
+
+/* Before you book */
+
+.before { display: grid; gap: clamp(28px, 4vw, 56px); background: var(--porcelain); }
+.rules { color: var(--scarf); font-weight: 700; font-size: clamp(2.7rem, 9.4vw, 8rem); line-height: 1; letter-spacing: -0.045em; }
+.notes { display: grid; gap: 28px clamp(24px, 5vw, 80px); }
+.notes > div { display: grid; gap: 8px; align-content: start; }
+.notes h3 { font-size: 1.35rem; line-height: 1.2; }
+.notes p { max-width: 52ch; }
+
+/* Booking */
+
+.book { display: grid; gap: 32px; color: var(--porcelain); }
+.composer {
+  display: grid; gap: 10px;
+  padding: clamp(20px, 3.4vw, 44px);
+  border-radius: 22px;
+  background: var(--porcelain);
+  color: var(--ink);
+}
+.composer[hidden] { display: none; }
+.composer label, .composer legend, .composer .label { font-weight: 700; }
+.composer legend { padding: 0; }
+.composer label span, .composer legend span { font-weight: 400; }
+.composer fieldset { margin: 12px 0; border: 0; }
+.composer select, .composer textarea {
+  width: 100%; padding: 13px 14px;
+  border: 2px solid var(--ink); border-radius: 10px;
+  background: #fff; color: inherit; font: inherit;
+}
+.composer textarea { resize: vertical; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 1rem; }
+.chips label { position: relative; cursor: pointer; }
+.chips input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.chips span { display: block; padding: 10px 11px; border: 2px solid var(--ink); border-radius: 10px; line-height: 1.25; }
+.chips input:checked + span { background: var(--scarf); border-color: var(--scarf); color: var(--porcelain); }
+.chips input:focus-visible + span { outline: 3px solid var(--scarf); outline-offset: 2px; }
+
+.composer .label { margin-top: 14px; }
+.bubble {
+  padding: 15px 18px;
+  border-radius: 20px 20px 5px 20px;
+  background: var(--jade);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 10px; }
+.send a:not(.btn) { padding: 10px 0; }
+.send .btn { background: var(--scarf); color: var(--porcelain); }
+.send .btn:hover { background: var(--wax); }
+.send .btn:focus-visible { outline-color: var(--scarf); }
+.status { font-weight: 700; }
+.status:empty { display: none; }
+.fine { font-size: 0.9375rem; }
+
+/* Footer */
+
+footer { display: grid; gap: 22px; padding: 0 var(--gutter) 36px; color: var(--porcelain); }
+.sign {
+  font: 400 calc((100vw - 2 * var(--gutter)) / 12.6)/1.1 var(--display);
+  font-variation-settings: "YEAR" 2034;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+footer ul { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+footer ul a { display: inline-block; padding: 10px 0; }
+
+/* Wider screens, and phones held sideways */
+
+@media (min-width: 860px), (min-width: 640px) and (orientation: landscape) {
+  .top nav { display: flex; }
+
+  .hero { grid-template-columns: 46% 1fr; padding-top: 84px; padding-bottom: 52px; }
+  .hero-photo { right: auto; width: 46%; }
+  .hero-photo::before { top: 25vw; }
+  .hero-photo::after {
+    right: -1px;
+    background:
+      linear-gradient(to right, transparent 54%, var(--wax) 97%),
+      linear-gradient(to bottom, rgb(43 17 49 / 0.72), transparent 36%);
+  }
+  h1 { grid-column: 1 / -1; font-size: calc((100vw - 2 * var(--gutter)) / 11.7); white-space: nowrap; }
+  h1 span { display: inline; }
+  .intro { grid-column: 2; gap: 28px; max-width: none; padding-left: clamp(16px, 3vw, 48px); }
+  .intro p:first-child { font-size: clamp(1.25rem, 2.75vw, 2.75rem); line-height: 1.22; letter-spacing: -0.015em; }
+
+  .special, .workings { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); }
+  .workings .lead { grid-template-rows: auto auto 1fr; align-content: stretch; }
+  .workings .lead p:last-child { align-self: end; }
+  .how ol { grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .how li { display: block; }
+  .how li::before { display: block; font-size: 1.6rem; }
+
+  .voice { grid-template-columns: 1fr 1fr; }
+  .voice > img { max-height: 820px; }
+
+  .notes { grid-template-columns: 1fr 1fr; }
+
+  .book { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
