@@ -8,14 +8,45 @@
   --jade: #a5d9c6;
   --ink: #230e28;
 
+  /* What each part of the page uses. Dark mode swaps these, just below. */
+  --surface: var(--porcelain);   --on-surface: var(--ink);
+  --special: var(--jade);        --on-special: var(--ink);
+  --voice: var(--rose);          --on-voice: var(--ink);
+  --card: var(--porcelain);      --on-card: var(--ink);
+  --pick: var(--scarf);          --on-pick: var(--porcelain);
+  --bubble: var(--jade);         --on-bubble: var(--ink);
+  --workings: var(--scarf);
+  --strong: var(--scarf);
+  --price: var(--ink);
+  --field: #fff;
+  --pick-hover: var(--wax);
+  --line: rgb(35 14 40 / 0.22);
+
   --display: "Climate Crisis", "Arial Black", Impact, sans-serif;
   --text: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
 
-  --gutter: max(clamp(18px, 4.5vw, 72px), (100vw - 1440px) / 2);
+  --gutter: max(clamp(24px, 4.5vw, 72px), (100vw - 1440px) / 2);
   --band: clamp(56px, 8vw, 120px);
 
   /* Dots and dashes, like the purple headscarf */
   --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='%23f7e6df'%3E%3Ccircle cx='12' cy='12' r='4.5'/%3E%3Ccircle cx='44' cy='12' r='4.5'/%3E%3Crect x='20' y='29.5' width='16' height='5' rx='2.5'/%3E%3Crect x='52' y='29.5' width='16' height='5' rx='2.5'/%3E%3Crect x='-12' y='29.5' width='16' height='5' rx='2.5'/%3E%3Ccircle cx='12' cy='52' r='4.5'/%3E%3Ccircle cx='44' cy='52' r='4.5'/%3E%3C/svg%3E");
+}
+
+/* Dark mode: the same colours, as they look by candlelight */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #190a1d;            --on-surface: var(--porcelain);
+  --special: #12352c;            --on-special: var(--porcelain);
+  --voice: #4b2029;              --on-voice: var(--porcelain);
+  --card: #3d1c48;               --on-card: var(--porcelain);
+  --pick: var(--jade);           --on-pick: var(--ink);
+  --bubble: #1d5041;             --on-bubble: var(--porcelain);
+  --workings: #431d54;
+  --strong: var(--rose);
+  --price: var(--jade);
+  --field: #190a1d;
+  --pick-hover: var(--porcelain);
+  --line: rgb(247 230 223 / 0.24);
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -46,7 +77,7 @@ h2 {
   text-wrap: balance;
 }
 
-section { padding: var(--band) var(--gutter); }
+section { padding: var(--band) var(--gutter); transition: background-color 0.3s; }
 
 .lead { display: grid; gap: 14px; align-content: start; }
 .lead p { max-width: 34ch; }
@@ -85,6 +116,20 @@ section { padding: var(--band) var(--gutter); }
 .top .mark { margin-right: auto; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; }
 .top nav { display: none; gap: clamp(16px, 2.6vw, 36px); }
 .top .top-book { font-weight: 700; }
+
+.theme {
+  display: grid; place-items: center;
+  width: 36px; height: 44px; margin-right: -7px; padding: 0;
+  border: 0; background: none; color: inherit; cursor: pointer;
+}
+.theme[hidden] { display: none; }
+.theme svg { width: 22px; fill: currentColor; }
+.theme .sun { display: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+[data-theme="dark"] .theme .moon { display: none; }
+[data-theme="dark"] .theme .sun { display: block; }
+@media (hover: hover) {
+  .theme:hover { color: var(--jade); }
+}
 
 /* Hero */
 
@@ -143,10 +188,10 @@ h1 span { display: block; }
 .menu a {
   display: flex; align-items: center; gap: 18px;
   padding: 16px 0;
-  border-top: 2px solid rgb(35 14 40 / 0.22);
+  border-top: 2px solid var(--line);
   text-decoration: none;
 }
-.menu li:last-child a { border-bottom: 2px solid rgb(35 14 40 / 0.22); }
+.menu li:last-child a { border-bottom: 2px solid var(--line); }
 .menu span { flex: 1; text-wrap: balance; }
 .menu a::after { content: "→"; font-size: 1.4rem; transition: transform 0.15s; }
 .menu a:hover::after { transform: translateX(5px); }
@@ -154,16 +199,17 @@ h1 span { display: block; }
 
 /* Special */
 
-.special { display: grid; gap: 32px; background: var(--jade); }
+.special { display: grid; gap: 32px; background: var(--special); color: var(--on-special); }
 .special b {
   flex: 0 0 clamp(104px, 12vw, 170px);
+  color: var(--price);
   font: 400 clamp(1.55rem, 2.9vw, 2.5rem)/1 var(--display);
   font-variation-settings: "YEAR" 2024; /* opens up the numerals, so prices read clearly */
 }
 
 /* Readings */
 
-.readings { display: grid; gap: clamp(28px, 4vw, 56px); background: var(--porcelain); }
+.readings { display: grid; gap: clamp(28px, 4vw, 56px); background: var(--surface); color: var(--on-surface); }
 .prices { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 28px); }
 .prices a {
   container-type: inline-size;
@@ -177,7 +223,7 @@ h1 span { display: block; }
   transition: background-color 0.15s;
 }
 .prices a:hover { background: var(--wax); }
-.prices a:focus-visible { outline-color: var(--ink); } /* the ring sits outside the card, on the pale background */
+.prices a:focus-visible { outline-color: var(--on-surface); } /* the ring sits outside the card */
 .prices b { font: 400 min(30cqi, 10rem)/1 var(--display); font-variation-settings: "YEAR" 2024; }
 .prices span { font-weight: 700; font-size: clamp(1.05rem, 1.9vw, 1.5rem); }
 
@@ -185,11 +231,11 @@ h1 span { display: block; }
 .how h3 { font-size: 1.35rem; line-height: 1.2; }
 .how ol { counter-reset: step; display: grid; gap: 14px; }
 .how li { counter-increment: step; display: flex; gap: 14px; font-size: 1.15rem; line-height: 1.35; }
-.how li::before { content: counter(step); font-weight: 700; color: var(--scarf); }
+.how li::before { content: counter(step); font-weight: 700; color: var(--strong); }
 
 /* Workings */
 
-.workings { position: relative; display: grid; gap: 32px; padding-top: calc(var(--band) + 64px); background: var(--scarf); color: var(--porcelain); }
+.workings { position: relative; display: grid; gap: 32px; padding-top: calc(var(--band) + 64px); background: var(--workings); color: var(--porcelain); }
 .workings::before {
   content: ""; position: absolute; inset: 0 0 auto; height: 64px;
   background: var(--pattern) center / 64px 64px;
@@ -199,7 +245,7 @@ h1 span { display: block; }
 
 /* Portrait and review */
 
-.voice { display: grid; padding: 0; background: var(--rose); }
+.voice { display: grid; padding: 0; background: var(--voice); color: var(--on-voice); }
 .voice > img { width: 100%; height: 100%; object-fit: cover; }
 .voice > div { display: grid; gap: 18px; align-content: center; padding: clamp(36px, 6vw, 96px) var(--gutter); }
 .voice blockquote p { font-weight: 700; font-size: clamp(2.2rem, 5.2vw, 4.4rem); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
@@ -207,11 +253,11 @@ h1 span { display: block; }
 
 /* Before you book */
 
-.before { display: grid; gap: clamp(28px, 4vw, 56px); background: var(--porcelain); }
-.rules { color: var(--scarf); font-weight: 700; font-size: clamp(2.7rem, 9.4vw, 8rem); line-height: 1; letter-spacing: -0.045em; }
+.before { display: grid; gap: clamp(28px, 4vw, 56px); background: var(--surface); color: var(--on-surface); }
+.rules { color: var(--strong); font-weight: 700; font-size: clamp(2.7rem, 9.4vw, 8rem); line-height: 1; letter-spacing: -0.045em; }
 .notes { display: grid; gap: 28px clamp(24px, 5vw, 80px); }
 .notes > div { display: grid; gap: 8px; align-content: start; }
-.notes h3 { font-size: 1.35rem; line-height: 1.2; }
+.notes h3 { font-size: 1.35rem; line-height: 1.2; text-wrap: balance; }
 .notes p { max-width: 52ch; }
 
 /* Booking */
@@ -219,10 +265,11 @@ h1 span { display: block; }
 .book { display: grid; gap: 32px; color: var(--porcelain); }
 .composer {
   display: grid; gap: 10px;
-  padding: clamp(20px, 3.4vw, 44px);
+  padding: clamp(14px, 3.4vw, 44px);
   border-radius: 22px;
-  background: var(--porcelain);
-  color: var(--ink);
+  background: var(--card);
+  color: var(--on-card);
+  transition: background-color 0.3s;
 }
 .composer[hidden] { display: none; }
 .composer label, .composer legend, .composer .label { font-weight: 700; }
@@ -231,30 +278,31 @@ h1 span { display: block; }
 .composer fieldset { margin: 12px 0; border: 0; }
 .composer select, .composer textarea {
   width: 100%; padding: 13px 14px;
-  border: 2px solid var(--ink); border-radius: 10px;
-  background: #fff; color: inherit; font: inherit;
+  border: 2px solid currentColor; border-radius: 10px;
+  background: var(--field); color: inherit; font: inherit;
 }
 .composer textarea { resize: vertical; }
 
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 1rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 0.9375rem; }
 .chips label { position: relative; cursor: pointer; }
 .chips input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.chips span { display: block; padding: 10px 11px; border: 2px solid var(--ink); border-radius: 10px; line-height: 1.25; }
-.chips input:checked + span { background: var(--scarf); border-color: var(--scarf); color: var(--porcelain); }
-.chips input:focus-visible + span { outline: 3px solid var(--scarf); outline-offset: 2px; }
+.chips span { display: block; padding: 11px clamp(8px, 1vw, 12px); border: 2px solid currentColor; border-radius: 10px; line-height: 1.25; }
+.chips input:checked + span { background: var(--pick); border-color: var(--pick); color: var(--on-pick); }
+.chips input:focus-visible + span { outline: 3px solid var(--pick); outline-offset: 2px; }
 
 .composer .label { margin-top: 14px; }
 .bubble {
   padding: 15px 18px;
   border-radius: 20px 20px 5px 20px;
-  background: var(--jade);
+  background: var(--bubble);
+  color: var(--on-bubble);
   white-space: pre-wrap; overflow-wrap: anywhere;
 }
 .send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 10px; }
 .send a:not(.btn) { padding: 10px 0; }
-.send .btn { background: var(--scarf); color: var(--porcelain); }
-.send .btn:hover { background: var(--wax); }
-.send .btn:focus-visible { outline-color: var(--scarf); }
+.send .btn { background: var(--pick); color: var(--on-pick); }
+.send .btn:hover { background: var(--pick-hover); }
+.send .btn:focus-visible { outline-color: var(--pick); }
 .status { font-weight: 700; }
 .status:empty { display: none; }
 .fine { font-size: 0.9375rem; }
@@ -270,6 +318,64 @@ footer { display: grid; gap: 22px; padding: 0 var(--gutter) 36px; color: var(--p
 }
 footer ul { display: flex; flex-wrap: wrap; gap: 4px 26px; }
 footer ul a { display: inline-block; padding: 10px 0; }
+.credit { display: grid; gap: 6px; font-size: 0.9375rem; }
+.credit .by { white-space: nowrap; }
+
+/* Social links, docked to the right edge. A tab is never wider than the page margin,
+   so it doesn't cover any text. Hovering slides out the name. */
+
+.social {
+  --tab: clamp(24px, var(--gutter) - 3px, 44px);
+  --icon: clamp(16px, var(--tab) * 0.46, 20px);
+  position: fixed; z-index: 6; right: 0;
+  top: max(62px, 50% - 131px); /* 4 tabs of 44px, centred above the logo but never beside the header */
+  width: 168px; overflow: hidden;
+  pointer-events: none; /* only the tabs themselves take clicks */
+}
+.social a {
+  display: flex; align-items: center; gap: 14px;
+  height: 44px; padding-left: calc((var(--tab) - var(--icon)) / 2);
+  background: var(--ink); color: var(--porcelain);
+  font-weight: 700; text-decoration: none;
+  transform: translateX(calc(100% - var(--tab)));
+  transition: transform 0.25s, background-color 0.15s, color 0.15s;
+  pointer-events: auto;
+}
+.social li:first-child a { border-top-left-radius: 12px; }
+.social li:last-child a { border-bottom-left-radius: 12px; }
+.social svg { flex: none; width: var(--icon); fill: currentColor; }
+.social a:focus-visible { transform: none; border-radius: 12px 0 0 12px; background: var(--jade); color: var(--ink); outline-offset: -5px; }
+@media (hover: hover) {
+  .social a:hover { transform: none; border-radius: 12px 0 0 12px; background: var(--jade); color: var(--ink); }
+}
+
+/* The logo, bottom right. It takes you back to the top. */
+
+.to-top {
+  position: fixed; z-index: 6;
+  right: clamp(16px, 2.1vw, 30px); bottom: clamp(16px, 2.1vw, 30px);
+  display: grid; place-items: center;
+  width: 56px; height: 56px;
+  border: 3px solid var(--porcelain); border-radius: 50%;
+  background: var(--scarf); color: var(--jade);
+  transition: transform 0.2s;
+}
+.to-top svg { width: 46px; fill: currentColor; }
+@media (hover: hover) {
+  .to-top:hover { transform: scale(1.08); }
+}
+/* Two rings, one pale and one dark, so it shows on every background */
+.to-top:focus-visible { outline-color: var(--jade); outline-offset: 0; border-radius: 50%; box-shadow: 0 0 0 6px var(--ink); }
+
+/* Phones: keep the logo off the credit line and the "From $33" text */
+@media (max-width: 640px) {
+  .credit { padding-right: 60px; }
+  .credit .bar { display: none; }
+  .credit .by { display: block; }
+}
+@media (max-width: 350px) {
+  .hero { padding-bottom: 88px; }
+}
 
 /* Wider screens, and phones held sideways */
 

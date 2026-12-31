@@ -88,6 +88,32 @@
   composer.hidden = false;
   update();
 
+  // Dark and light mode. A visitor's choice is remembered on their device. Until they
+  // choose, the page follows their browser's setting. (index.html picks the first one.)
+  const root = document.documentElement;
+  const themeButton = $('#theme');
+  const browserDark = matchMedia('(prefers-color-scheme: dark)');
+  let chosen = false;
+  try { chosen = localStorage.getItem('theme') !== null; } catch { /* storage is blocked */ }
+
+  const setTheme = (theme) => {
+    root.dataset.theme = theme;
+    themeButton.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+  };
+  themeButton.addEventListener('click', () => {
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(theme);
+    chosen = true;
+    try { localStorage.setItem('theme', theme); } catch { /* storage is blocked, so it lasts for this visit */ }
+  });
+  browserDark.addEventListener('change', () => {
+    if (!chosen) setTheme(browserDark.matches ? 'dark' : 'light');
+  });
+  setTheme(root.dataset.theme);
+  themeButton.hidden = false;
+
+  $('#year').textContent = new Date().getFullYear();
+
   // The headline melts a little when the page opens, then more as you scroll past it.
   const title = $('#title');
   const hero = $('.hero');
